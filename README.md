@@ -58,6 +58,20 @@ On first execution the script will:
 2. Create `/shared/backup` if it does not exist
 3. Install a cron job to run the script daily at 2:00am
 
+## How the Backup Is Made
+
+The script creates the archive with this `tmsh` command:
+
+```bash
+tmsh save sys ucs /shared/backup/bigip01_20261204_020001.ucs passphrase "YourPassphrase"
+```
+
+To restore an archive on the BIG-IP:
+
+```bash
+tmsh load sys ucs /shared/backup/bigip01_20261204_020001.ucs passphrase "YourPassphrase"
+```
+
 ## Passphrase
 
 The UCS encryption passphrase is read from `/config/passph`. To change it:
