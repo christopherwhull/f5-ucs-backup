@@ -105,8 +105,14 @@ CRON_ENTRY="${CRON_SCHEDULE} ${SCRIPT_PATH} >> /var/log/ucs_backup.log 2>&1"
 if ! crontab -l 2>/dev/null | grep -qF "$SCRIPT_PATH"; then
     echo "No cron job found for this script. Installing to run daily at 2am."
     ( crontab -l 2>/dev/null; echo "$CRON_ENTRY" ) | crontab -
-    logger -p local0.info -t f5_ucs_backup "Cron job installed: ${CRON_ENTRY}"
-    echo "Cron job installed: ${CRON_ENTRY}"
+    if crontab -l 2>/dev/null | grep -qF "$SCRIPT_PATH"; then
+        logger -p local0.info -t f5_ucs_backup "Cron job installed and verified: ${CRON_ENTRY}"
+        echo "Cron job installed and verified: ${CRON_ENTRY}"
+    else
+        logger -p local0.error -t f5_ucs_backup "Cron job installation FAILED — entry not found after insert"
+        echo "ERROR: Cron job installation failed — entry not found after insert." >&2
+        exit 1
+    fi
 else
     echo "Cron job already exists. No changes made."
 fi
