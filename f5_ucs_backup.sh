@@ -28,7 +28,6 @@ MIN_FREE_FILE="${SCRIPT_DIR}/.ucs_min_free"
 
 if [[ -n "$1" ]]; then
     KEEP="$1"
-    echo "$KEEP" > "$KEEP_FILE"
 elif [[ -f "$KEEP_FILE" ]]; then
     KEEP=$(cat "$KEEP_FILE")
 else
@@ -37,12 +36,26 @@ fi
 
 if [[ -n "$2" ]]; then
     MIN_FREE_MB="$2"
-    echo "$MIN_FREE_MB" > "$MIN_FREE_FILE"
 elif [[ -f "$MIN_FREE_FILE" ]]; then
     MIN_FREE_MB=$(cat "$MIN_FREE_FILE")
 else
     MIN_FREE_MB=250
 fi
+
+if ! [[ "$KEEP" =~ ^[0-9]+$ ]] || [[ "$KEEP" -lt 1 ]]; then
+    echo "ERROR: copies_to_keep must be a whole number of 1 or more (got '${KEEP}')." >&2
+    logger -p local0.error -t f5_ucs_backup "Backup aborted: invalid copies_to_keep '${KEEP}'"
+    exit 1
+fi
+
+if ! [[ "$MIN_FREE_MB" =~ ^[0-9]+$ ]]; then
+    echo "ERROR: min_free_mb must be a whole number (got '${MIN_FREE_MB}')." >&2
+    logger -p local0.error -t f5_ucs_backup "Backup aborted: invalid min_free_mb '${MIN_FREE_MB}'"
+    exit 1
+fi
+
+[[ -n "$1" ]] && echo "$KEEP" > "$KEEP_FILE"
+[[ -n "$2" ]] && echo "$MIN_FREE_MB" > "$MIN_FREE_FILE"
 HOSTNAME=$(hostname -s)
 TIMESTAMP=$(date +%Y%m%d_%H%M%S)
 UCS_NAME="${HOSTNAME}_${TIMESTAMP}.ucs"
@@ -82,7 +95,7 @@ echo "UCS archive created successfully."
 logger -p local0.info -t f5_ucs_backup "UCS backup created successfully: ${BACKUP_DIR}/${UCS_NAME}"
 
 # Remove all but the $KEEP most recent .ucs files
-mapfile -t OLD_FILES < <(ls -1t "${BACKUP_DIR}"/*.ucs 2>/dev/null | tail -n +$((KEEP + 1)))
+mapfile -t OLD_FILES < <(ls -1t "${BACKUP_DIR}/${HOSTNAME}_"*.ucs 2>/dev/null | tail -n +$((KEEP + 1)))
 
 if [[ ${#OLD_FILES[@]} -gt 0 ]]; then
     echo "Removing ${#OLD_FILES[@]} old archive(s):"
@@ -95,7 +108,7 @@ else
 fi
 
 echo "Backup complete. Current archives:"
-ls -lh "${BACKUP_DIR}"/*.ucs 2>/dev/null
+ls -lh "${BACKUP_DIR}/${HOSTNAME}_"*.ucs 2>/dev/null
 
 # Install cron job if not already present
 SCRIPT_PATH=$(realpath "$0")
