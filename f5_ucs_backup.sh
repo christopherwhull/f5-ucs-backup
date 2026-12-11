@@ -56,7 +56,14 @@ fi
 
 [[ -n "$1" ]] && echo "$KEEP" > "$KEEP_FILE"
 [[ -n "$2" ]] && echo "$MIN_FREE_MB" > "$MIN_FREE_FILE"
-HOSTNAME=$(hostname -s)
+HOSTNAME=$(tmsh list sys global-settings hostname 2>/dev/null | awk '/hostname/ {print $2}' | cut -d. -f1)
+[[ -z "$HOSTNAME" ]] && HOSTNAME=$(/bin/hostname -s 2>/dev/null)
+[[ -z "$HOSTNAME" ]] && HOSTNAME=$(uname -n | cut -d. -f1)
+if [[ -z "$HOSTNAME" ]]; then
+    echo "ERROR: Could not determine hostname." >&2
+    logger -p local0.error -t f5_ucs_backup "Backup aborted: hostname could not be determined"
+    exit 1
+fi
 TIMESTAMP=$(date +%Y%m%d_%H%M%S)
 UCS_NAME="${HOSTNAME}_${TIMESTAMP}.ucs"
 
