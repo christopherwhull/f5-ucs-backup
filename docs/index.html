@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>f5-ucs-backup — Documentation</title>
+<style>
+  :root {
+    --fg: #1f2328; --muted: #59636e; --bg: #ffffff; --panel: #f6f8fa;
+    --border: #d1d9e0; --accent: #1f3864; --warn-bg: #fff8e6; --warn-border: #e0b84c;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --fg: #e6edf3; --muted: #9198a1; --bg: #0d1117; --panel: #161b22;
+      --border: #30363d; --accent: #79a6ff; --warn-bg: #2b2310; --warn-border: #8a6d1f;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--fg);
+    font: 16px/1.6 -apple-system, "Segoe UI", Calibri, Helvetica, Arial, sans-serif;
+  }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 32px 24px 64px; }
+  header { border-bottom: 2px solid var(--accent); padding-bottom: 16px; margin-bottom: 8px; }
+  h1 { margin: 0 0 4px; font-size: 2rem; color: var(--accent); }
+  .tagline { margin: 0; color: var(--muted); }
+  nav { margin: 16px 0 8px; font-size: 0.95rem; }
+  nav a { margin-right: 14px; white-space: nowrap; }
+  h2 { margin-top: 40px; font-size: 1.35rem; color: var(--accent);
+       border-bottom: 1px solid var(--border); padding-bottom: 4px; }
+  a { color: var(--accent); }
+  code { font-family: Consolas, "SFMono-Regular", Menlo, monospace; font-size: 0.9em;
+         background: var(--panel); border: 1px solid var(--border); border-radius: 4px; padding: 1px 5px; }
+  pre { background: var(--panel); border: 1px solid var(--border); border-radius: 6px;
+        padding: 14px 16px; overflow-x: auto; line-height: 1.45; }
+  pre code { background: none; border: 0; padding: 0; font-size: 0.88em; }
+  table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 0.95rem; }
+  th, td { text-align: left; vertical-align: top; padding: 8px 10px; border: 1px solid var(--border); }
+  th { background: var(--panel); }
+  td:first-child { white-space: nowrap; }
+  .note { background: var(--warn-bg); border-left: 4px solid var(--warn-border);
+          padding: 10px 14px; border-radius: 4px; margin: 16px 0; }
+  ol li, ul li { margin-bottom: 6px; }
+  footer { margin-top: 48px; color: var(--muted); font-size: 0.85rem;
+           border-top: 1px solid var(--border); padding-top: 12px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>f5-ucs-backup</h1>
+  <p class="tagline">Daily encrypted UCS backups for F5 BIG-IP, with retention, a free-space check and a self-installing cron job.</p>
+</header>
+
+<nav>
+  <a href="#overview">Overview</a>
+  <a href="#requirements">Requirements</a>
+  <a href="#install">Install</a>
+  <a href="#usage">Usage</a>
+  <a href="#first-run">First run</a>
+  <a href="#passphrase">Passphrase</a>
+  <a href="#restore">Restore</a>
+  <a href="#logs">Logs</a>
+  <a href="#exit">Exit codes</a>
+</nav>
+
+<h2 id="overview">Overview</h2>
+<p>Each run, the script:</p>
+<ol>
+  <li>Checks there is enough free space on <code>/shared</code>, and stops if not.</li>
+  <li>Creates a passphrase-encrypted UCS archive with <code>tmsh</code>, named <code>&lt;hostname&gt;_&lt;YYYYMMDD_HHMMSS&gt;.ucs</code>, in <code>/shared/backup</code>.</li>
+  <li>Keeps the newest <em>N</em> archives for this host and deletes older ones.</li>
+  <li>Installs a daily 2:00am cron job for itself if one isn't there yet.</li>
+  <li>Logs every key event to syslog (facility <code>local0</code>, tag <code>f5_ucs_backup</code>).</li>
+</ol>
+<p>The host name comes from the BIG-IP's own setting (<code>tmsh list sys global-settings hostname</code>), shortened to the first label, with the Linux host name as a fallback.</p>
+
+<h2 id="requirements">Requirements</h2>
+<ul>
+  <li>F5 BIG-IP with <code>tmsh</code>. Run from the BIG-IP's <strong>bash</strong> shell.</li>
+  <li>Root, or a user with <code>tmsh</code> access and write access to <code>/shared</code> and <code>/config</code>.</li>
+</ul>
+
+<h2 id="install">Install</h2>
+<pre><code>scp f5_ucs_backup.sh root@&lt;bigip&gt;:/shared/scripts/
+ssh root@&lt;bigip&gt; "chmod +x /shared/scripts/f5_ucs_backup.sh"</code></pre>
+<div class="note">
+  <strong>Edited on Windows?</strong> Strip Windows line endings before running, or variables pick up a hidden carriage return and archive names come out wrong:
+  <pre><code>sed -i 's/\r$//' /shared/scripts/f5_ucs_backup.sh</code></pre>
+</div>
+
+<h2 id="usage">Usage</h2>
+<pre><code>bash f5_ucs_backup.sh [copies_to_keep] [min_free_mb]</code></pre>
+<table>
+  <thead><tr><th>Parameter</th><th>Meaning</th><th>Default</th></tr></thead>
+  <tbody>
+    <tr><td><code>copies_to_keep</code></td><td>How many recent archives for this host to keep. Whole number, 1 or more.</td><td><code>3</code></td></tr>
+    <tr><td><code>min_free_mb</code></td><td>Minimum free space on <code>/shared</code>, in MB, needed to run.</td><td><code>250</code></td></tr>
+  </tbody>
+</table>
+<p>Values you pass are saved to <code>.ucs_keep</code> and <code>.ucs_min_free</code> next to the script and reused when you run it again without them, including from cron.</p>
+<pre><code># Defaults: keep 3, need 250 MB free
+bash f5_ucs_backup.sh
+
+# Keep 5, need 500 MB free (saved for later runs)
+bash f5_ucs_backup.sh 5 500</code></pre>
+<p>Retention only touches archives that start with this host's name, so other hosts' archives in <code>/shared/backup</code> are left alone.</p>
+
+<h2 id="first-run">First run</h2>
+<p>The first time it runs, the script:</p>
+<ol>
+  <li>Creates <code>/config/passph</code> with a <strong>default passphrase</strong> if the file doesn't exist, and logs a warning.</li>
+  <li>Creates <code>/shared/backup</code> if needed.</li>
+  <li>Adds this cron entry, then checks that it really was added:
+    <pre><code>0 2 * * * /shared/scripts/f5_ucs_backup.sh &gt;&gt; /var/log/ucs_backup.log 2&gt;&amp;1</code></pre>
+  </li>
+</ol>
+<div class="note">
+  <strong>Change the passphrase before the first real backup.</strong> The default is published in this repository, so archives made with it are not protected. See <a href="#passphrase">Passphrase</a>.
+</div>
+
+<h2 id="passphrase">Passphrase</h2>
+<p>The UCS encryption passphrase is read from <code>/config/passph</code>. To set your own:</p>
+<pre><code>echo 'YourNewPassphrase' &gt; /config/passph
+chmod 600 /config/passph</code></pre>
+<p>Store the passphrase somewhere safe off the box. Without it, the archives can't be restored.</p>
+
+<h2 id="restore">Restore</h2>
+<p>Backups are made with:</p>
+<pre><code>tmsh save sys ucs /shared/backup/bigip01_20261204_020001.ucs passphrase "YourPassphrase"</code></pre>
+<p>To restore one on the BIG-IP:</p>
+<pre><code>tmsh load sys ucs /shared/backup/bigip01_20261204_020001.ucs passphrase "YourPassphrase"</code></pre>
+<p>Copy archives off the BIG-IP regularly. A backup that only lives on the device it protects won't help if that device fails.</p>
+
+<h2 id="logs">Logs</h2>
+<p>Syslog events, tag <code>f5_ucs_backup</code>, facility <code>local0</code>:</p>
+<pre><code>grep f5_ucs_backup /var/log/messages</code></pre>
+<table>
+  <thead><tr><th>Level</th><th>Event</th></tr></thead>
+  <tbody>
+    <tr><td>info</td><td>Backup created; cron job installed and verified.</td></tr>
+    <tr><td>warning</td><td>Passphrase file created with the default value; backup stopped for low space on <code>/shared</code>.</td></tr>
+    <tr><td>error</td><td>Invalid parameters; host name could not be determined; cron job install failed.</td></tr>
+  </tbody>
+</table>
+<p>When run from cron, the script's full output goes to <code>/var/log/ucs_backup.log</code>.</p>
+
+<h2 id="exit">Exit codes</h2>
+<table>
+  <thead><tr><th>Code</th><th>Meaning</th></tr></thead>
+  <tbody>
+    <tr><td><code>0</code></td><td>Backup made, old archives pruned, cron job present.</td></tr>
+    <tr><td><code>1</code></td><td>Invalid parameters, empty passphrase file, host name not found, not enough free space, <code>tmsh save</code> failed, or cron install failed.</td></tr>
+  </tbody>
+</table>
+
+<footer>
+  f5-ucs-backup · Christopher Hull · <a href="https://github.com/christopherwhull/f5-ucs-backup">Source on GitHub</a>
+</footer>
+
+</div>
+</body>
+</html>

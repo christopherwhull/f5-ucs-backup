@@ -103,3 +103,7 @@ Script output is logged to `/var/log/ucs_backup.log` once the cron job is instal
 ## Author
 
 Christopher Hull &lt;christopherwhull@gmail.com&gt;
+
+## Documentation
+
+Full documentation: https://christopherwhull.github.io/f5-ucs-backup/
