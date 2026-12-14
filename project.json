@@ -1,6 +1,8 @@
 {
   "_about": "Machine-readable description of this project and its peer projects. Keep in sync across the suite.",
   "name": "f5-ucs-backup",
+  "version": "1.0.0",
+  "updated": "2026-12-14 22:16 UTC",
   "title": "F5 BIG-IP encrypted UCS backup",
   "description": "Creates a passphrase-encrypted UCS archive on an F5 BIG-IP, keeps the newest N copies, checks free space and self-installs a daily cron job.",
   "suite": "Network operations tools (F5, Cisco switches, Cisco wireless, SolarWinds)",
