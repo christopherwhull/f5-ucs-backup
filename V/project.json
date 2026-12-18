@@ -1,0 +1,426 @@
+{
+  "project": {
+    "name": "Citrix VDI + F5 Load Balancer Implementation (Rolls-Royce US)",
+    "code": "RRCX-VDI-F5-US",
+    "organization": "Rolls-Royce / 22nd Century Networks",
+    "status": "ACTIVE - URGENT",
+    "startDate": "2026-10-20",
+    "lastUpdated": "2026-12-18",
+    "summary": "Multi-phase implementation of Citrix VDI infrastructure with F5 load balancer integration for Rolls-Royce US operations (USAD/High Zone). Project involves network architecture, IP whitelisting, security compliance, and emergency F5 upgrades."
+  },
+  "keyInitiatives": [
+    {
+      "id": "INIT-001",
+      "name": "F5 Load Balancer Implementation (URGENT)",
+      "status": "IN PROGRESS - HIGH PRIORITY",
+      "description": "Critical F5 implementation for Citrix VDI environment. Multiple URGENT emails indicate escalated timeline and emergency upgrades required.",
+      "lastUpdate": "2026-12-16",
+      "notes": "Emergency F5 upgrades underway - requires time shifting and coordination"
+    },
+    {
+      "id": "INIT-002",
+      "name": "US VDI IP Whitelisting Configuration",
+      "status": "IN PROGRESS",
+      "description": "Configure IP whitelisting for VDI public IPs and third-party access (Pondurance PEN Testing). RFC discussion initially canceled, now being revisited.",
+      "lastUpdate": "2026-12-16",
+      "notes": "Multiple approvals in progress. 'Accepted' email indicates some components approved, but full implementation ongoing."
+    },
+    {
+      "id": "INIT-003",
+      "name": "Bluefort F5 Technical Engagement",
+      "status": "ACTIVE",
+      "description": "External consultant (Bluefort) engaged to support F5 implementation issues and troubleshooting.",
+      "lastUpdate": "2026-12-16",
+      "notes": "Specialized expertise required for F5 complexity and emergency upgrades"
+    },
+    {
+      "id": "INIT-004",
+      "name": "Third-Party Access Configuration",
+      "status": "IN PROGRESS",
+      "description": "Configure access for MSP partners and Pondurance (penetration testing vendor) with proper IP whitelisting and security controls.",
+      "lastUpdate": "2026-12-16",
+      "notes": "Large email thread (926 KB) indicates complex security and access control requirements"
+    }
+  ],
+  "scope": {
+    "environment": "USAD / High Zone (Rolls-Royce US)",
+    "jumpServers": ["USINDHI-WTS002V", "USINRHI-WTS002V"],
+    "systems": ["Citrix VDI", "F5 Big-IP Load Balancer", "Network Infrastructure"],
+    "regions": ["US Operations (AMER)"],
+    "accessControl": "Restricted - requires High Zone authentication and IP whitelisting"
+  },
+  "people": {
+    "projectLead": {
+      "name": "Christopher Hull",
+      "role": "Network Architect / Network Engineer",
+      "company": "22nd Century Networks (Contractor)",
+      "email": "christopher.hull@22ndnetworks.us",
+      "rr_email": "Christopher.Hull@Rolls-Royce.com",
+      "rr_account": "u8207505",
+      "phone": "(219) 613-3785"
+    },
+    "rollesRoyceManager": {
+      "name": "Jocelyn Teliz",
+      "role": "RR Sponsoring Manager",
+      "email": "Jocelyn.Teliz@Rolls-Royce.com",
+      "department": "GBS IT - Infrastructure & Operations (820374)"
+    },
+    "vendorSecurityManager": {
+      "name": "Matt Wenzel",
+      "email": "matthew.r.wenzel@rolls-royce.com"
+    },
+    "technicalStakeholders": [
+      "George Stavropoulos - F5 and Citrix technical lead",
+      "Ronell Marzett - F5 CIS and security",
+      "Robert Douglas - Change management and approvals",
+      "Khushi Gupta - Cisco and application access"
+    ],
+    "externalPartners": [
+      "Bluefort - F5 technical consulting",
+      "Pondurance - Penetration testing vendor",
+      "Thales - HSM integration (HA error messages related to F5)"
+    ]
+  },
+  "timeline": {
+    "contractStart": "2026-10-20",
+    "accountExpiry": "2027-10-20",
+    "recentMilestones": [
+      {
+        "date": "2026-10-14",
+        "event": "Rolls-Royce Change Approval CHG0052095 - AMER F5 virtual server deployment for SharePoint"
+      },
+      {
+        "date": "2026-10-28",
+        "event": "F5 implementation email threads intensify - evidence of escalation"
+      },
+      {
+        "date": "2026-11-10",
+        "event": "Citrix VDI Public IPs Whitelisting marked URGENT"
+      },
+      {
+        "date": "2026-12-11",
+        "event": "Emergency F5 upgrades initiated - Time shifting required"
+      },
+      {
+        "date": "2026-12-15",
+        "event": "Status inquiry: 'Where are we with IP Whitelisting?' - suggests timeline pressure"
+      },
+      {
+        "date": "2026-12-16",
+        "event": "Latest: 22C/Bluefort F5 issues email and RFC discussion response"
+      }
+    ]
+  },
+  "activeTasks": [
+    {
+      "id": "TASK-F5-001",
+      "title": "Complete F5 Emergency Upgrades",
+      "priority": "CRITICAL",
+      "status": "IN PROGRESS",
+      "owner": "George Stavropoulos / Bluefort",
+      "description": "Emergency F5 upgrades underway that require time shifting and coordination across teams"
+    },
+    {
+      "id": "TASK-VDI-001",
+      "title": "Finalize IP Whitelisting Configuration",
+      "priority": "HIGH",
+      "status": "IN PROGRESS",
+      "owner": "Christopher Hull",
+      "description": "Complete IP whitelisting for VDI public IPs and third-party access (MSP/Pondurance)"
+    },
+    {
+      "id": "TASK-SEC-001",
+      "title": "Security Clearance and Account Access",
+      "priority": "HIGH",
+      "status": "IN PROGRESS",
+      "owner": "Matt Wenzel / Jocelyn Teliz",
+      "description": "Third-party account request (u8207505) with Admin account (A) for Jump Server access in High Zone. Requires multiple digital signatures."
+    },
+    {
+      "id": "TASK-HSM-001",
+      "title": "Resolve HSM HA Error Messages",
+      "priority": "MEDIUM",
+      "status": "OPEN",
+      "owner": "Thales Support / F5 Team",
+      "description": "CS2659186 - HSM continuously generating HA error messages being sent to F5 load balancer. Requires Thales coordination."
+    },
+    {
+      "id": "TASK-RRF-001",
+      "title": "RFC Decision: US VDI IP Whitelisting",
+      "priority": "HIGH",
+      "status": "REVISITED",
+      "owner": "Christopher Hull",
+      "description": "Previously canceled US VDI IP whitelisting RFC discussion, now being revisited with new requirements"
+    }
+  ],
+  "challenges": [
+    "Emergency F5 upgrades creating schedule pressure",
+    "Complex IP whitelisting requirements across multiple zones and vendor environments",
+    "HSM integration issues causing HA errors on F5",
+    "Third-party access coordination (MSP, Pondurance, Bluefort)",
+    "High Zone security restrictions requiring careful access control",
+    "Multiple stakeholder coordination across RR, 22CN, and external vendors",
+    "Time-sensitive F5 implementation with limited window for changes"
+  ],
+  "emailThreads": {
+    "totalEmails": 65,
+    "keyThreads": [
+      {
+        "subject": "Citrix VDI US - F5 implementation",
+        "emailCount": 15,
+        "status": "ACTIVE",
+        "urgency": "URGENT",
+        "latestActivity": "2026-12-16"
+      },
+      {
+        "subject": "Citrix VDI Public IPs Whitelisting",
+        "emailCount": 12,
+        "status": "ACTIVE",
+        "urgency": "HIGH",
+        "latestActivity": "2026-12-16"
+      },
+      {
+        "subject": "US VDI IP whitelisting RFC discussion",
+        "emailCount": 8,
+        "status": "REVISITED",
+        "urgency": "HIGH",
+        "latestActivity": "2026-12-16"
+      },
+      {
+        "subject": "IP Whitelisting for US MSP Including Pondurance PEN Testing",
+        "emailCount": 1,
+        "status": "LARGE THREAD",
+        "fileSize": "926 KB",
+        "urgency": "HIGH"
+      },
+      {
+        "subject": "Where are we with IP Whitelisting?",
+        "emailCount": 3,
+        "status": "STATUS INQUIRY",
+        "urgency": "HIGH",
+        "latestActivity": "2026-12-15"
+      },
+      {
+        "subject": "Time Shifting in Response to EMERGENCY F5 upgrades",
+        "emailCount": 2,
+        "status": "ACTIVE",
+        "urgency": "CRITICAL",
+        "latestActivity": "2026-12-11"
+      }
+    ]
+  },
+  "documentation": {
+    "forms": [
+      {
+        "name": "USAD System Account Request Form - Third Party",
+        "version": "3.0",
+        "date": "2026-10-20",
+        "status": "In Approval Workflow",
+        "signatures": {
+          "vendorUser": "pending",
+          "vendorSecurityManager": "signed (Matt Wenzel, 2026-10-20)",
+          "rrSponsoringManager": "pending",
+          "rrITSecurity": "pending"
+        },
+        "accounts": {
+          "standardUSAD_H": "requested",
+          "admin_A": "requested"
+        }
+      }
+    ],
+    "guides": [
+      {
+        "name": "Project Performance Targets & Metrics",
+        "file": "project-flowchart-workspace/project-flowchart/docs/guide/project-performance-targets.md",
+        "version": "2.0",
+        "createdDate": "2026-12-18",
+        "lastUpdated": "2026-12-18",
+        "description": "Comprehensive performance metrics and SLA targets by infrastructure tier",
+        "lineCount": 10458,
+        "coverage": [
+          "User & session metrics (Small/Medium/Enterprise)",
+          "Authentication & directory metrics",
+          "Network & TLS metrics",
+          "API & database performance",
+          "Load testing scenarios (5 detailed)",
+          "Disaster recovery testing (4 drills + annual)",
+          "Maintenance windows & patching",
+          "Emergency security response",
+          "Multi-zone & multi-cloud architecture",
+          "Capacity planning with decision trees"
+        ],
+        "sections": 25,
+        "scenarios": 5,
+        "drills": 5
+      },
+      {
+        "name": "Infrastructure Cross-Team Coordination Guide",
+        "file": "docs/CROSS-TEAM-COORDINATION-GUIDE.md",
+        "htmlFile": "docs/CROSS-TEAM-COORDINATION-GUIDE.html",
+        "version": "1.0",
+        "createdDate": "2026-12-18",
+        "description": "Comprehensive guide for Load Balancer & Firewall teams and Application & Server teams collaboration",
+        "lineCount": 3231,
+        "coverage": [
+          "Cross-Team Communication Protocols",
+          "Change Management & Coordination",
+          "Configuration Handoff & Documentation",
+          "Performance & Monitoring Collaboration",
+          "Incident Response Procedures",
+          "Security & Compliance Coordination",
+          "Operational Procedures & Checklists",
+          "Example Workflows & Templates",
+          "Conflict Resolution & Escalation",
+          "Best Practices & Lessons Learned"
+        ],
+        "sections": 10,
+        "templates": 15,
+        "checklists": 8,
+        "caseStudies": 3,
+        "useCases": 25
+      },
+      {
+        "name": "Infrastructure Tier Configuration Guide",
+        "file": "TIER_CONFIGURATION_GUIDE.md",
+        "version": "1.0",
+        "createdDate": "2026-12-18",
+        "description": "F5 Load Balancer, database, TLS, and caching configurations for dev/stg/prod tiers",
+        "lineCount": 1675,
+        "coverage": [
+          "F5 Load Balancer (health checks, session affinity, rate limiting)",
+          "Database Connection Pooling (sizing, timeouts, multi-tier)",
+          "TLS/Certificate Management (dev/stg/prod configurations)",
+          "Multi-tier Caching Strategies"
+        ],
+        "sections": 4,
+        "codeExamples": 20
+      },
+      {
+        "name": "Documentation Master Index",
+        "file": "DOCUMENTATION-INDEX.md",
+        "version": "1.0",
+        "createdDate": "2026-12-18",
+        "description": "Master index with cross-reference navigation for all 12 documentation projects",
+        "coverage": [
+          "Core Planning & Coordination",
+          "Infrastructure Configuration",
+          "Wireless Planning & Deployment",
+          "Procurement & Timeline Management",
+          "Guest Services & Network Failover",
+          "By-topic navigation",
+          "Use-case specific routing"
+        ]
+      }
+    ],
+    "artifacts": [
+      {
+        "name": "WiFi Infrastructure Assessment Questionnaire",
+        "url": "https://claude.ai/artifact/2kyTXNgZQUowwJj1Ngmare",
+        "type": "Interactive",
+        "createdDate": "2026-12-18",
+        "features": [
+          "13-section questionnaire",
+          "Automated scoring engine",
+          "AP capacity calculator",
+          "Budget estimation tool",
+          "4 pre-built examples"
+        ]
+      },
+      {
+        "name": "Procurement & Deployment Delay Management",
+        "url": "https://claude.ai/artifact/U8wykAVFUkghWhq89rJVbG",
+        "type": "Planning Guide",
+        "createdDate": "2026-12-18",
+        "features": [
+          "6-phase deployment cycle",
+          "Delay cascade analysis",
+          "Cost impact calculators",
+          "Decision trees",
+          "4 scenario walkthroughs"
+        ]
+      },
+      {
+        "name": "Guest Portal Testing & ISP Failover Guide",
+        "url": "https://claude.ai/artifact/b1469428-3173-4473-b246-838fd5c37dd7",
+        "type": "Testing & Configuration",
+        "createdDate": "2026-12-18",
+        "features": [
+          "Guest portal requirements questionnaire",
+          "5 testing scenarios",
+          "ISP selection questionnaire",
+          "3 failover configurations",
+          "ROI analysis with case studies"
+        ]
+      }
+    ]
+  },
+  "riskItems": [
+    {
+      "id": "RISK-001",
+      "description": "Emergency F5 upgrades may destabilize production VDI environment",
+      "severity": "HIGH",
+      "mitigation": "Coordinate with Bluefort and RR technical team on rollback procedures"
+    },
+    {
+      "id": "RISK-002",
+      "description": "Third-party account request delayed due to multiple approval signatures",
+      "severity": "MEDIUM",
+      "mitigation": "Follow up with Jocelyn Teliz on signature status (IT Security and RR Manager)"
+    },
+    {
+      "id": "RISK-003",
+      "description": "HSM HA error messages may indicate deeper integration issues",
+      "severity": "MEDIUM",
+      "mitigation": "Engage Thales for root cause analysis"
+    },
+    {
+      "id": "RISK-004",
+      "description": "IP whitelisting changes could break existing integrations",
+      "severity": "MEDIUM",
+      "mitigation": "Test changes in lower environment first; coordinate with all affected teams"
+    }
+  ],
+  "ipWhitelist": {
+    "lastExtracted": "2026-12-16",
+    "source": "Email thread analysis (Citrix VDI Public IPs Whitelisting thread)",
+    "purpose": "External IP addresses and CIDR ranges for VDI access and third-party connectivity",
+    "cidrBlocks": [
+      "69.223.53.97/29",
+      "12.251.34.226/32",
+      "18.116.168.98/32",
+      "4.19.185.249/32",
+      "4.8.120.211/32",
+      "50.147.146.241/32"
+    ],
+    "individualIPs": [
+      "143.55.147.19",
+      "17.12.100.49",
+      "212.127.1.166",
+      "216.71.143.137",
+      "24.3.175.26",
+      "40.93.196.40",
+      "45.178.73.34",
+      "52.101.101.29",
+      "52.101.101.6",
+      "52.101.101.61",
+      "52.101.196.38",
+      "52.101.196.40",
+      "52.101.96.34",
+      "52.101.96.68",
+      "73.110.250.131"
+    ],
+    "summary": "6 CIDR blocks and 15 individual IP addresses extracted from 39 email threads. Filtered to show external/VDI-facing addresses only."
+  },
+  "notes": {
+    "projectContext": "This is a large, complex infrastructure project involving emergency upgrades to critical systems. The number of URGENT emails and the emergency F5 upgrades suggest timeline pressure and production impact concerns.",
+    "coordinationLevel": "HIGH - Multiple vendors, security teams, and RR departments involved",
+    "securityClassification": "CONFIDENTIAL - Rolls-Royce proprietary infrastructure",
+    "nextSteps": [
+      "Obtain remaining account request signatures",
+      "Complete F5 emergency upgrades with minimal downtime",
+      "Finalize IP whitelisting configuration",
+      "Resolve HSM HA error messages",
+      "Conduct post-implementation testing and validation"
+    ]
+  }
+}
