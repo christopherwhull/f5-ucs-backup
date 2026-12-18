@@ -230,6 +230,39 @@
     ],
     "guides": [
       {
+        "name": "ITIL 4 Terminology Mapping",
+        "file": "project-flowchart-workspace/project-flowchart/docs/guide/ITIL4-TERMINOLOGY-MAPPING.md",
+        "version": "1.0",
+        "createdDate": "2026-12-18",
+        "description": "Maps infrastructure project terminology (AIA, LLD, RFD) to ITIL 4 standards. Shows alignment with Service Management framework.",
+        "coverage": ["ITIL 4 Mapping", "Terminology Bridge", "Governance Controls", "Service Lifecycle Alignment"]
+      },
+      {
+        "name": "Design Approval Gates",
+        "file": "project-flowchart-workspace/project-flowchart/docs/guide/design-approval-gate.md",
+        "version": "2.0",
+        "createdDate": "2026-12-18",
+        "lastUpdated": "2026-12-18",
+        "description": "Two-phase design approval process (AIA → LLD) with detailed Data Center Modernization example. Auto-reject criteria, timeline examples, decision gates.",
+        "coverage": ["AIA Design Gate", "LLD Design Gate", "Design Review Checklists", "Data Center Example"]
+      },
+      {
+        "name": "Change Management Success Factors",
+        "file": "project-flowchart-workspace/project-flowchart/docs/guide/change-management-success-factors.md",
+        "version": "1.0",
+        "createdDate": "2026-12-18",
+        "description": "Six critical success factors for project delivery applied at every gate: Authority, Communication, Risk Management, Alignment, Contingency, Post-Review.",
+        "coverage": ["Decision Authority", "Communication Plans", "Risk Registers", "Stakeholder Alignment", "Contingency Planning", "Lessons Learned"]
+      },
+      {
+        "name": "Flowchart Documentation Map",
+        "file": "project-flowchart-workspace/project-flowchart/docs/guide/flowchart-documentation-map.md",
+        "version": "1.0",
+        "createdDate": "2026-12-18",
+        "description": "Master reference showing how all supporting documents map to specific project flowchart phases and gates.",
+        "coverage": ["Phase-to-Documentation Mapping", "Gate Documentation Requirements", "Use-Case Navigation"]
+      },
+      {
         "name": "Project Performance Targets & Metrics",
         "file": "project-flowchart-workspace/project-flowchart/docs/guide/project-performance-targets.md",
         "version": "2.0",
@@ -254,9 +287,24 @@
         "drills": 5
       },
       {
+        "name": "Infrastructure Tier Configuration Guide",
+        "file": "project-flowchart-workspace/project-flowchart/TIER_CONFIGURATION_GUIDE.md",
+        "version": "1.0",
+        "createdDate": "2026-12-18",
+        "description": "F5 Load Balancer, database, TLS, and caching configurations for dev/stg/prod tiers",
+        "lineCount": 1675,
+        "coverage": [
+          "F5 Load Balancer (health checks, session affinity, rate limiting)",
+          "Database Connection Pooling (sizing, timeouts, multi-tier)",
+          "TLS/Certificate Management (dev/stg/prod configurations)",
+          "Multi-tier Caching Strategies"
+        ],
+        "sections": 4,
+        "codeExamples": 20
+      },
+      {
         "name": "Infrastructure Cross-Team Coordination Guide",
-        "file": "docs/CROSS-TEAM-COORDINATION-GUIDE.md",
-        "htmlFile": "docs/CROSS-TEAM-COORDINATION-GUIDE.html",
+        "file": "project-flowchart-workspace/project-flowchart/CROSS-TEAM-COORDINATION-GUIDE.md",
         "version": "1.0",
         "createdDate": "2026-12-18",
         "description": "Comprehensive guide for Load Balancer & Firewall teams and Application & Server teams collaboration",
@@ -275,41 +323,42 @@
         ],
         "sections": 10,
         "templates": 15,
-        "checklists": 8,
-        "caseStudies": 3,
-        "useCases": 25
+        "checklists": 8
       },
       {
-        "name": "Infrastructure Tier Configuration Guide",
-        "file": "TIER_CONFIGURATION_GUIDE.md",
+        "name": "Project Planning Guide",
+        "file": "project-flowchart-workspace/project-flowchart/docs/guide/project-planning.md",
         "version": "1.0",
         "createdDate": "2026-12-18",
-        "description": "F5 Load Balancer, database, TLS, and caching configurations for dev/stg/prod tiers",
-        "lineCount": 1675,
-        "coverage": [
-          "F5 Load Balancer (health checks, session affinity, rate limiting)",
-          "Database Connection Pooling (sizing, timeouts, multi-tier)",
-          "TLS/Certificate Management (dev/stg/prod configurations)",
-          "Multi-tier Caching Strategies"
-        ],
-        "sections": 4,
-        "codeExamples": 20
+        "description": "Strategic planning framework for infrastructure projects"
       },
       {
-        "name": "Documentation Master Index",
-        "file": "DOCUMENTATION-INDEX.md",
+        "name": "Project Types Guide",
+        "file": "project-flowchart-workspace/project-flowchart/docs/guide/project-types.md",
         "version": "1.0",
         "createdDate": "2026-12-18",
-        "description": "Master index with cross-reference navigation for all 12 documentation projects",
-        "coverage": [
-          "Core Planning & Coordination",
-          "Infrastructure Configuration",
-          "Wireless Planning & Deployment",
-          "Procurement & Timeline Management",
-          "Guest Services & Network Failover",
-          "By-topic navigation",
-          "Use-case specific routing"
-        ]
+        "description": "Classification and characteristics of different infrastructure project types"
+      },
+      {
+        "name": "Testing Milestones Framework",
+        "file": "project-flowchart-workspace/project-flowchart/docs/guide/testing-milestones-framework.md",
+        "version": "1.0",
+        "createdDate": "2026-12-18",
+        "description": "Testing strategy and milestone tracking throughout project lifecycle"
+      },
+      {
+        "name": "README - Project Overview",
+        "file": "project-flowchart-workspace/project-flowchart/README.md",
+        "version": "1.0",
+        "createdDate": "2026-12-18",
+        "description": "Master entry point for project documentation with quick navigation"
+      },
+      {
+        "name": "SKILL - Project Flowchart Skill",
+        "file": "project-flowchart-workspace/project-flowchart/SKILL.md",
+        "version": "1.0",
+        "createdDate": "2026-12-18",
+        "description": "Project Flowchart Skill instructions for creating governance frameworks"
       }
     ],
     "artifacts": [
