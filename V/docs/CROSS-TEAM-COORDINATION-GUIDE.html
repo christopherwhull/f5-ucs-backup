@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infrastructure Cross-Team Coordination Guide</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f5f5f5;
+            padding: 20px;
+        }
+        .container { max-width: 1200px; margin: 0 auto; background: white; padding: 40px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+        h1 { color: #1a73e8; margin: 30px 0 10px 0; font-size: 2em; border-bottom: 3px solid #1a73e8; padding-bottom: 10px; }
+        h2 { color: #1976d2; margin: 25px 0 15px 0; font-size: 1.6em; border-left: 4px solid #1976d2; padding-left: 15px; }
+        h3 { color: #1565c0; margin: 20px 0 10px 0; font-size: 1.3em; }
+        h4 { color: #0d47a1; margin: 15px 0 8px 0; font-size: 1.1em; }
+        p { margin: 10px 0; }
+        pre { 
+            background: #f8f9fa; 
+            border: 1px solid #dee2e6; 
+            border-radius: 4px; 
+            padding: 15px; 
+            overflow-x: auto; 
+            margin: 15px 0;
+            font-size: 0.9em;
+            line-height: 1.5;
+        }
+        code { 
+            background: #f0f0f0; 
+            padding: 2px 6px; 
+            border-radius: 3px; 
+            font-family: 'Courier New', monospace;
+        }
+        pre code { background: none; padding: 0; }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            border: 1px solid #ddd;
+        }
+        th, td { 
+            padding: 12px; 
+            text-align: left; 
+            border-bottom: 1px solid #ddd;
+        }
+        th { 
+            background: #1a73e8; 
+            color: white; 
+            font-weight: bold;
+        }
+        tr:nth-child(even) { background: #f9f9f9; }
+        tr:hover { background: #f0f0f0; }
+        ul, ol { margin: 10px 0 10px 30px; }
+        li { margin: 5px 0; }
+        .box {
+            background: #e3f2fd;
+            border-left: 4px solid #1a73e8;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 4px;
+        }
+        .warning {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 4px;
+        }
+        .success {
+            background: #d4edda;
+            border-left: 4px solid #28a745;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 4px;
+        }
+        .toc {
+            background: #f8f9fa;
+            border: 1px solid #dee2e6;
+            padding: 20px;
+            border-radius: 4px;
+            margin: 20px 0;
+        }
+        .toc h3 { margin-top: 0; }
+        .toc ul { margin-left: 20px; }
+        .toc a { color: #1a73e8; text-decoration: none; }
+        .toc a:hover { text-decoration: underline; }
+        .footer { 
+            margin-top: 40px; 
+            padding-top: 20px; 
+            border-top: 1px solid #dee2e6; 
+            color: #666; 
+            font-size: 0.9em;
+        }
+        .metadata {
+            background: #f8f9fa;
+            border: 1px solid #dee2e6;
+            padding: 15px;
+            border-radius: 4px;
+            margin: 20px 0;
+            font-size: 0.95em;
+        }
+        strong { font-weight: 600; color: #0d47a1; }
+        a { color: #1a73e8; }
+        a:hover { text-decoration: underline; }
+        @media (max-width: 768px) {
+            .container { padding: 20px; }
+            h1 { font-size: 1.5em; }
+            h2 { font-size: 1.3em; }
+            table { font-size: 0.9em; }
+            th, td { padding: 8px; }
+        }
+        .back-to-top {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 10px 20px;
+            background: #1a73e8;
+            color: white;
+            text-decoration: none;
+            border-radius: 4px;
+        }
+        .back-to-top:hover { background: #1565c0; }
+    </style>
+</head>
+<body>
+<div class="container">
+
+<h1>Infrastructure Cross-Team Coordination Guide</h1>
+<p style="font-style: italic; color: #666;">Load Balancer & Firewall Teams + Application & Server Teams</p>
+
+<div class="metadata">
+    <strong>Version:</strong> 1.0<br>
+    <strong>Last Updated:</strong> 2026-12-18<br>
+    <strong>Classification:</strong> Internal - Infrastructure Operations
+</div>
+
+<div class="toc">
+    <h3>Quick Navigation</h3>
+    <ul>
+        <li><a href="#section-1">1. Cross-Team Communication Protocols</a></li>
+        <li><a href="#section-2">2. Change Management & Coordination</a></li>
+        <li><a href="#section-3">3. Configuration Handoff & Documentation</a></li>
+        <li><a href="#section-4">4. Performance & Monitoring Collaboration</a></li>
+        <li><a href="#section-5">5. Incident Response Procedures</a></li>
+        <li><a href="#section-6">6. Security & Compliance Coordination</a></li>
+        <li><a href="#section-7">7. Operational Procedures & Checklists</a></li>
+        <li><a href="#section-8">8. Example Workflows & Templates</a></li>
+        <li><a href="#section-9">9. Conflict Resolution & Escalation</a></li>
+        <li><a href="#section-10">10. Best Practices & Lessons Learned</a></li>
+    </ul>
+</div>
+
+<h2 id="section-1">1. CROSS-TEAM COMMUNICATION PROTOCOLS</h2>
+
+<div class="box">
+    <strong>Key Principle:</strong> Communication before, during, and after changes prevents incidents and reduces resolution time.
+</div>
+
+<h3>1.1 Team Structures & Contacts</h3>
+<p><strong>Load Balancer & Firewall Team:</strong></p>
+<ul>
+    <li>Load Balancer Engineer (Primary Contact)</li>
+    <li>Load Balancer Operations Lead</li>
+    <li>Firewall Administrator</li>
+    <li>Security Operations Center (SOC) Lead</li>
+</ul>
+
+<p><strong>Application & Server Team:</strong></p>
+<ul>
+    <li>Application Architect/Lead</li>
+    <li>Server Operations Lead</li>
+    <li>Database Administrator (if applicable)</li>
+    <li>Application Support Engineer</li>
+</ul>
+
+<h3>1.2 Incident Severity Levels</h3>
+<table>
+    <tr>
+        <th>Severity</th>
+        <th>Definition</th>
+        <th>Update Frequency</th>
+        <th>Escalation Gate</th>
+    </tr>
+    <tr>
+        <td><strong>CRITICAL (P1)</strong></td>
+        <td>Service completely down, all users affected, data loss risk</td>
+        <td>Every 5 minutes</td>
+        <td>To Incident Commander immediately</td>
+    </tr>
+    <tr>
+        <td><strong>HIGH (P2)</strong></td>
+        <td>Partial service down, 25%+ users affected</td>
+        <td>Every 15 minutes</td>
+        <td>To Operations Lead within 30 min</td>
+    </tr>
+    <tr>
+        <td><strong>MEDIUM (P3)</strong></td>
+        <td>Single feature down, workaround available, limited impact</td>
+        <td>Every 30 minutes</td>
+        <td>To LB/App Lead within 2 hours</td>
+    </tr>
+    <tr>
+        <td><strong>LOW (P4)</strong></td>
+        <td>Minor issue, no production impact</td>
+        <td>Daily</td>
+        <td>Via ticket system</td>
+    </tr>
+</table>
+
+<h3>1.3 Critical Incident Protocol (P1)</h3>
+<pre>
+T+0:00  Discover incident → Declare CRITICAL on team Slack
+        → Notify Incident Commander via phone + email
+        → LB team: Begin diagnostics, check logs
+        → App team: Begin diagnostics, check for recent changes
+
+T+0:05  First status update (each team reports status)
+
+T+0:10  War room established
+        → LB team lead joins
+        → App team lead joins
+        → Firewall team joins
+
+T+0:15  Root cause discussion
+        → LB: "Traffic pattern normal? Pool members healthy?"
+        → App: "Application errors? Database locked?"
+        → Firewall: "Any blocked connections? Recent changes?"
+
+T+0:30  First remediation action
+        → Each team takes specific action to mitigate
+
+T+1:00  Executive status update (2-minute summary)
+
+T+end   Continue updates every 15 minutes until RESOLVED
+</pre>
+
+<div class="success">
+    <strong>✓ Success Factor:</strong> Activate all teams immediately. Use war room for centralized communication. Status updates at regular intervals prevent surprises.
+</div>
+
+<h2 id="section-2">2. CHANGE MANAGEMENT & COORDINATION</h2>
+
+<h3>2.1 Standard Change Timeline</h3>
+<pre>
+Day 1 (Mon)   → Change request submitted
+Day 2 (Tue)   → CAB pre-review (validity check)
+Day 3 (Wed)   → LB/App teams provide impact assessment
+Day 4 (Thu)   → CAB approval meeting
+Day 5+ (Fri+) → Deployment window (after approval)
+</pre>
+
+<h3>2.2 Change Approval Matrix</h3>
+<table>
+    <tr>
+        <th>Change Type</th>
+        <th>LB Approval</th>
+        <th>Firewall Approval</th>
+        <th>App Approval</th>
+        <th>Security</th>
+        <th>Timeline</th>
+    </tr>
+    <tr>
+        <td><strong>Firewall rule add</strong></td>
+        <td>Inform</td>
+        <td>Approve ✓</td>
+        <td>Inform</td>
+        <td>Approve ✓</td>
+        <td>5 days</td>
+    </tr>
+    <tr>
+        <td><strong>LB pool modification</strong></td>
+        <td>Approve ✓</td>
+        <td>Inform</td>
+        <td>Approve ✓</td>
+        <td>—</td>
+        <td>3 days</td>
+    </tr>
+    <tr>
+        <td><strong>Certificate update</strong></td>
+        <td>Approve ✓</td>
+        <td>Inform</td>
+        <td>—</td>
+        <td>Approve ✓</td>
+        <td>2 days</td>
+    </tr>
+    <tr>
+        <td><strong>Emergency rule (security threat)</strong></td>
+        <td>Inform</td>
+        <td>Approve ✓</td>
+        <td>Inform</td>
+        <td>Approve ✓</td>
+        <td>1 hour</td>
+    </tr>
+</table>
+
+<h3>2.3 Pre-Deployment Coordination</h3>
+<div class="box">
+    <strong>Before Any Production Deployment:</strong>
+    <ol>
+        <li><strong>Phase 1 - Lab Testing:</strong> LB team tests in isolated environment</li>
+        <li><strong>Phase 2 - Integration Testing:</strong> Both teams test together (30 min video call)</li>
+        <li><strong>Phase 3 - Staging Deployment:</strong> Full test suite, 24-hour monitoring</li>
+        <li><strong>Phase 4 - Production Rollout:</strong> Both teams on call, verification tests ready</li>
+    </ol>
+</div>
+
+<h2 id="section-3">3. CONFIGURATION HANDOFF & DOCUMENTATION</h2>
+
+<h3>3.1 Application Deployment Checklist</h3>
+<div class="box">
+    <strong>LB Team Pre-Deployment Checks:</strong>
+    <ul>
+        <li>☐ LB configuration documented</li>
+        <li>☐ Health check endpoint available and tested</li>
+        <li>☐ Pool members configured and healthy</li>
+        <li>☐ SSL certificate current and valid</li>
+        <li>☐ Failover configured and tested</li>
+        <li>☐ Baseline performance metrics captured</li>
+        <li>☐ Monitoring dashboards updated</li>
+        <li>☐ LB team has test script ready</li>
+        <li>☐ Rollback procedure documented</li>
+        <li>☐ War room setup (if critical deployment)</li>
+    </ul>
+</div>
+
+<div class="warning">
+    <strong>⚠ Common Mistake:</strong> Deploying without notifying other teams. Solution: Deployment checklist requires sign-off from LB and Firewall leads 48 hours before deployment.
+</div>
+
+<h2 id="section-4">4. PERFORMANCE & MONITORING COLLABORATION</h2>
+
+<h3>4.1 Metrics Each Team Owns</h3>
+
+<p><strong>LB Team:</strong></p>
+<ul>
+    <li>LB CPU utilization (%)</li>
+    <li>LB memory utilization (%)</li>
+    <li>Pool member availability (%)</li>
+    <li>Connection count per pool</li>
+    <li>Failover events (number, timestamp)</li>
+    <li>Health check failure rate (%)</li>
+    <li>Request latency at LB (p50, p95, p99)</li>
+</ul>
+
+<p><strong>App Team:</strong></p>
+<ul>
+    <li>Application CPU utilization (%)</li>
+    <li>Application memory utilization (%)</li>
+    <li>Database query response time (ms)</li>
+    <li>Application error rate (%)</li>
+    <li>Request processing time (ms)</li>
+    <li>Background job queue depth</li>
+</ul>
+
+<p><strong>Firewall Team:</strong></p>
+<ul>
+    <li>Firewall CPU/memory utilization (%)</li>
+    <li>Firewall throughput (Mbps)</li>
+    <li>Dropped packet count</li>
+    <li>Rule violations/blocks (count per hour)</li>
+    <li>DDoS attack detection rate</li>
+</ul>
+
+<h3>4.2 Performance Baseline Comparison</h3>
+<pre>
+When deploying changes, compare pre/post performance:
+
+BASELINE (Before change):
+- Requests/sec: 450
+- Request latency p95: 65ms
+- Error rate: 0.08%
+
+POST-DEPLOYMENT:
+- Requests/sec: 450 (no change ✓)
+- Request latency p95: 55ms (↓10ms, improvement ✓)
+- Error rate: 0.08% (no change ✓)
+
+VALIDATION RESULT: ✓ PASS
+</pre>
+
+<div class="success">
+    <strong>✓ Best Practice:</strong> Compare performance before and after every change. Document metrics. If performance degrades, investigate before marking complete.
+</div>
+
+<h2 id="section-5">5. INCIDENT RESPONSE PROCEDURES</h2>
+
+<h3>5.1 Diagnostic Procedures & Tool Access</h3>
+
+<p><strong>During P1/P2 Incidents:</strong></p>
+<ul>
+    <li>App team can SSH to LB for diagnostics (read-only access)</li>
+    <li>LB team can SSH to App servers for diagnostics</li>
+    <li>All teams can join war room and share diagnostics</li>
+    <li>Access automatically revoked 1 hour after "RESOLVED"</li>
+    <li>All emergency access logged for audit trail</li>
+</ul>
+
+<h3>5.2 Temporary Mitigation Actions (Emergency Use Only)</h3>
+
+<div class="warning">
+    <strong>⚠ Authorization Required:</strong> Incident Commander + Team Lead approval needed
+</div>
+
+<p><strong>Firewall Bypass (Max 4 hours):</strong></p>
+<ul>
+    <li>Create temporary rule allowing critical traffic</li>
+    <li>All access through bypass rule is logged</li>
+    <li>Rule auto-expires after 4 hours</li>
+    <li>Root cause RCA required after resolution</li>
+</ul>
+
+<p><strong>Health Check Relaxation (Temporary):</strong></p>
+<ul>
+    <li>Increase timeout, reduce frequency during emergency</li>
+    <li>Acceptable only while investigating root cause</li>
+    <li>Revert to normal settings after fix</li>
+</ul>
+
+<h3>5.3 Manual Failover</h3>
+<pre>
+When automatic failover not working or too slow:
+
+1. PRE-FAILOVER CHECK (60 seconds)
+   - Confirm secondary LB is healthy
+   - Confirm secondary pool members are healthy
+   
+2. EXECUTE FAILOVER (1 minute)
+   - Force primary from "Active" to "Standby"
+   - Secondary automatically becomes "Active"
+   - Clients see brief interruption (< 30 seconds)
+   
+3. VERIFY FAILOVER (2-3 minutes)
+   - Check virtual server on new primary
+   - Check pool members healthy
+   - Check traffic flowing
+   
+4. COMMUNICATE
+   - IC announces: "Failover complete"
+   - Support: "Brief service interruption, now recovered"
+   - Users: Notify if outage longer than 5 minutes
+</pre>
+
+<h2 id="section-6">6. SECURITY & COMPLIANCE COORDINATION</h2>
+
+<h3>6.1 Firewall Rule Change Approval Process</h3>
+
+<div class="box">
+    <strong>Standard Firewall Rule Timeline:</strong>
+    <ul>
+        <li><strong>Day 0:</strong> Request submitted</li>
+        <li><strong>Day 1:</strong> Pre-review (security implications) + design most restrictive rule</li>
+        <li><strong>Day 2:</strong> CAB meeting (firewall + app + security present)</li>
+        <li><strong>Day 3+:</strong> Deployment (after approval)</li>
+    </ul>
+</div>
+
+<h3>6.2 Certificate Management Coordination</h3>
+
+<pre>
+Certificate Lifecycle (12 months):
+
+Month 1 (90 days before expiry):
+- Alert sent to all teams
+- Budget approved for renewal
+- Current certificate documented
+
+Month 2 (60 days before expiry):
+- Order certificate from vendor
+- CSR generated and secured
+- Key size & algorithm approved by security
+
+Month 3 (30 days before expiry):
+- Certificate arrives
+- Lab testing completed
+- Change request created & approved
+- Deployment window scheduled
+
+Month 4 (Deployment week):
+- LB deploys new certificate
+- Both teams verify functionality
+- Old certificate has 1 week backup
+
+Expiration date:
+- Old certificate expires
+- No disruption (new cert already active)
+</pre>
+
+<h3>6.3 Vulnerability Response Coordination</h3>
+
+<div class="success">
+    <strong>✓ When Critical RCE Published:</strong>
+    <ol>
+        <li>Security team publishes alert within hours</li>
+        <li>All teams notified immediately</li>
+        <li>Risk assessment conducted (likelihood, impact)</li>
+        <li>Emergency CAB meeting (same day)</li>
+        <li>Fix deployed within 24-48 hours if critical</li>
+        <li>Post-patch review confirms remediation</li>
+    </ol>
+</div>
+
+<h2 id="section-7">7. OPERATIONAL PROCEDURES & CHECKLISTS</h2>
+
+<h3>7.1 Server Commissioning Checklist</h3>
+
+<div class="box">
+    <strong>Pre-Commissioning (1 week before):</strong>
+    <ul>
+        <li>Network team: IP assigned, DNS configured, NTP enabled</li>
+        <li>Firewall team: Rules added, logging enabled, tested in lab</li>
+        <li>LB team: Pool member configured, health checks tested</li>
+        <li>App team: Application deployed, DB connected, logs flowing</li>
+        <li>All teams: Agree server is ready for production</li>
+    </ul>
+</div>
+
+<pre>
+Commissioning Day - Gradual traffic migration:
+- 0-5 min: 10% traffic to new server
+- 5-10 min: 25% traffic
+- 10-15 min: 50% traffic
+- 15-20 min: 75% traffic
+- 20+ min: 100% traffic (if no issues)
+</pre>
+
+<h3>7.2 Annual DR Testing</h3>
+
+<div class="success">
+    <strong>✓ DR Test Goals:</strong>
+    <ul>
+        <li>Verify all systems failover to DR site</li>
+        <li>Verify data consistency in DR</li>
+        <li>Verify network connectivity working</li>
+        <li>Identify gaps in procedures</li>
+        <li>Train teams on DR procedures</li>
+    </ul>
+</div>
+
+<pre>
+Test Timeline (4 hours):
+08:00 UTC: Final preparations, all teams ready
+08:15 UTC: Test begins - DNS switched to DR
+08:30 UTC: Verify connectivity and data consistency
+09:45 UTC: Begin failback to production
+10:00 UTC: Production restored, test complete
+</pre>
+
+<h2 id="section-8">8. EXAMPLE WORKFLOWS & TEMPLATES</h2>
+
+<h3>8.1 New Application Deployment (Multi-Team)</h3>
+
+<div class="box">
+    <strong>Week 1: Planning & Design</strong>
+    <ul>
+        <li>App team submits deployment plan (users, expected traffic, ports needed)</li>
+        <li>LB team designs virtual server & failover strategy</li>
+        <li>Firewall team designs required rules & assesses DDoS risk</li>
+        <li>Database team confirms database ready & backups scheduled</li>
+        <li>Network team assigns IPs, configures DNS, NTP</li>
+    </ul>
+</div>
+
+<div class="box">
+    <strong>Week 2: Design Review & Approvals</strong>
+    <ul>
+        <li>Design review meeting (all teams discuss concerns)</li>
+        <li>CAB approval (firewall rules approved, app deployment approved)</li>
+        <li>All changes approved, planning phase complete</li>
+    </ul>
+</div>
+
+<div class="box">
+    <strong>Week 3: Testing & Configuration</strong>
+    <ul>
+        <li>LB team: Lab testing → Staging testing → Baseline metrics captured</li>
+        <li>Firewall team: Lab testing → Documentation complete</li>
+        <li>App team: Staging deployment → Run full test suite → Integration testing</li>
+        <li>All teams: Joint integration test with 500 concurrent users</li>
+    </ul>
+</div>
+
+<div class="box">
+    <strong>Week 4: Production Deployment</strong>
+    <ul>
+        <li>Pre-deployment day: All teams verify readiness, users notified</li>
+        <li>Deployment window: War room established, all teams online</li>
+        <li>Firewall rules deployed → LB configuration deployed → App deployed</li>
+        <li>Gradual traffic ramp (33% per server)</li>
+        <li>Functionality verified, metrics compared to baseline</li>
+        <li>Post-deployment: Monitor for 24+ hours, lessons learned session</li>
+    </ul>
+</div>
+
+<h2 id="section-9">9. CONFLICT RESOLUTION & ESCALATION</h2>
+
+<h3>9.1 Common Disagreements (Examples)</h3>
+
+<p><strong>Conflict: Security vs. Performance</strong></p>
+<pre>
+Situation: "DDoS protection causing 5% latency increase"
+App team wants protection disabled
+Security team says protection necessary
+
+RESOLUTION STEPS:
+1. Team discussion: Can we tune protection to reduce latency?
+2. If no agreement: LB lead talks to App lead
+   - Discuss SLA requirements, risk assessment
+   - Proposal: "Tune protection to 'moderate', test for 2 weeks"
+3. If still no agreement: Manager decides
+   - Rule: "Security first - keep protection"
+   - Action: "App team optimize code instead"
+</pre>
+
+<p><strong>Conflict: Change Timing</strong></p>
+<pre>
+Situation: "App team wants Friday 15:00, LB team wants Monday"
+App team has Friday deadline
+LB team concerned about Friday afternoon timeline risk
+
+RESOLUTION STEPS:
+1. Explore alternatives:
+   - Friday 08:00 (morning instead of afternoon)
+   - Thursday 20:00 (before weekend)
+   - Monday 08:00 (more people available)
+2. If no agreement: Manager decides
+   - Rule: "Friday 15:00 with extra mitigation"
+   - Mitigation: Extended on-call, automated rollback, monitoring
+</pre>
+
+<h3>9.2 Escalation Decision Tree</h3>
+
+<pre>
+START: Teams disagree
+
+STEP 1: Technical/tactical issue?
+├─ YES → Can we find technical solution?
+│  └─ YES → Team discusses & decides
+│  └─ NO → Continue to Step 2
+└─ NO → Continue to Step 2
+
+STEP 2: Disagreement fundamental or solvable?
+├─ SOLVABLE → LB team (neutral party) facilitates
+│  └─ Solution found → Teams decide
+│  └─ No solution → Continue to Step 3
+└─ FUNDAMENTAL → Continue to Step 3
+
+STEP 3: Needs manager input? (resource/timeline/risk)
+└─ YES → Escalate to L2 (team lead level)
+   └─ Manager decides → END
+   └─ Still unresolved → Escalate to L3
+
+STEP 4: Requires executive decision?
+└─ YES → Infrastructure Manager decides → END
+
+TIME LIMITS:
+- Step 1-2: 30 minutes (team discussion)
+- Step 3: 24 hours (manager consultation)
+- Step 4: 48 hours (executive decision)
+</pre>
+
+<h3>9.3 Inter-Team SLA Agreements</h3>
+
+<table>
+    <tr>
+        <th>Team</th>
+        <th>SLA Commitment</th>
+        <th>Target</th>
+    </tr>
+    <tr>
+        <td><strong>LB Team</strong></td>
+        <td>Virtual server availability</td>
+        <td>99.95% annually</td>
+    </tr>
+    <tr>
+        <td><strong>LB Team</strong></td>
+        <td>Health check response</td>
+        <td>&lt; 10 seconds to detect failure</td>
+    </tr>
+    <tr>
+        <td><strong>App Team</strong></td>
+        <td>Application availability</td>
+        <td>99.9% annually</td>
+    </tr>
+    <tr>
+        <td><strong>App Team</strong></td>
+        <td>Health check endpoint response</td>
+        <td>&lt; 1 second, always available</td>
+    </tr>
+    <tr>
+        <td><strong>Firewall Team</strong></td>
+        <td>Rule deployment (non-emergency)</td>
+        <td>24 hours after CAB approval</td>
+    </tr>
+    <tr>
+        <td><strong>Firewall Team</strong></td>
+        <td>Emergency rule deployment</td>
+        <td>4 hours</td>
+    </tr>
+</table>
+
+<h2 id="section-10">10. BEST PRACTICES & LESSONS LEARNED</h2>
+
+<h3>10.1 What Works Well (Case Studies)</h3>
+
+<div class="success">
+    <strong>✓ Case Study: High Availability Implementation</strong>
+    <p>Project completed successfully with zero production downtime because:</p>
+    <ul>
+        <li>Clear ownership of each component (LB team owned failover, App team owned config)</li>
+        <li>Extensive pre-testing (20+ failover test cases in lab)</li>
+        <li>Regular synchronization (weekly 40-min design review + 20-min status)</li>
+        <li>Documentation-first approach (design documented before coding)</li>
+        <li>Gradual traffic ramp (1 server at a time, tested before full traffic)</li>
+    </ul>
+    <p><strong>Metrics:</strong> Zero production issues, 100% failover success rate</p>
+</div>
+
+<h3>10.2 Common Mistakes & Prevention</h3>
+
+<div class="warning">
+    <strong>✗ Mistake #1: Deploying without notifying other teams</strong>
+    <p>Result: 30-minute outage, manual firewall rule addition required</p>
+    <p><strong>Prevention:</strong> Deploy checklist requires notification 48h before. Automation prevents approval without other teams' sign-off.</p>
+</div>
+
+<div class="warning">
+    <strong>✗ Mistake #2: Incorrect health check configuration</strong>
+    <p>Result: Health checks failed, intermittent service failures</p>
+    <p><strong>Prevention:</strong> Both teams test health checks. Requirement: "Must be accessible without auth, response < 1 second"</p>
+</div>
+
+<div class="warning">
+    <strong>✗ Mistake #3: Insufficient testing in staging</strong>
+    <p>Result: Configuration worked in lab but not in staging, then failed in production</p>
+    <p><strong>Prevention:</strong> Staging must match production exactly. Both teams must sign off on staging tests before production.</p>
+</div>
+
+<h3>10.3 Communication Anti-Patterns (What NOT to Do)</h3>
+
+<div class="warning">
+    <strong>✗ Anti-Pattern #1: Siloed Teams</strong>
+    <p><strong>Symptom:</strong> Teams make changes independently, discover issues when users complain</p>
+    <p><strong>Solution:</strong> Mandatory cross-team approval for certain changes. Regular sync meetings. Clear ownership documentation.</p>
+</div>
+
+<div class="warning">
+    <strong>✗ Anti-Pattern #2: Poor Documentation</strong>
+    <p><strong>Symptom:</strong> Configuration changes not documented, new people can't onboard, troubleshooting takes longer</p>
+    <p><strong>Solution:</strong> Every change requires documentation. Ticket system won't close without documentation signed off.</p>
+</div>
+
+<div class="warning">
+    <strong>✗ Anti-Pattern #3: Inadequate Testing</strong>
+    <p><strong>Symptom:</strong> Configuration tested in production only, issues discovered during outages</p>
+    <p><strong>Solution:</strong> Staging environment required. All changes tested before production. Testing checklist signed off.</p>
+</div>
+
+<h3>10.4 Tools & Automation Improving Coordination</h3>
+
+<table>
+    <tr>
+        <th>Tool Type</th>
+        <th>Purpose</th>
+        <th>Benefit</th>
+        <th>Example Tools</th>
+    </tr>
+    <tr>
+        <td><strong>Shared Monitoring</strong></td>
+        <td>Single pane of glass</td>
+        <td>All teams see same metrics, faster diagnosis</td>
+        <td>Grafana, DataDog, New Relic</td>
+    </tr>
+    <tr>
+        <td><strong>Change Management</strong></td>
+        <td>CAB workflow, approval tracking</td>
+        <td>All changes tracked, automatic notifications</td>
+        <td>ServiceNow, Jira, Azure DevOps</td>
+    </tr>
+    <tr>
+        <td><strong>Config Version Control</strong></td>
+        <td>Git for LB/firewall configs</td>
+        <td>Track changes, easy rollback, code review</td>
+        <td>Git, Terraform, GitOps</td>
+    </tr>
+    <tr>
+        <td><strong>Automated Testing</strong></td>
+        <td>Test LB config, firewall rules, app connectivity</td>
+        <td>Catch issues before production</td>
+        <td>Terratest, ServerSpec, Health checks</td>
+    </tr>
+    <tr>
+        <td><strong>Incident Management</strong></td>
+        <td>Track incidents, on-call rotation, escalation</td>
+        <td>Auto-page engineers, incident history</td>
+        <td>PagerDuty, Opsgenie, VictorOps</td>
+    </tr>
+</table>
+
+<h3>10.5 Quarterly & Annual Team Syncs</h3>
+
+<div class="box">
+    <strong>Quarterly Cross-Team Sync (90 minutes):</strong>
+    <ul>
+        <li>Review metrics (availability, incident count, MTTR)</li>
+        <li>Retrospect on significant incidents</li>
+        <li>Identify patterns and systemic improvements</li>
+        <li>Assess staffing and training needs</li>
+        <li>Plan for next quarter</li>
+    </ul>
+</div>
+
+<div class="box">
+    <strong>Annual Review (Full day):</strong>
+    <ul>
+        <li>12-month metrics vs. targets</li>
+        <li>Infrastructure roadmap & budget priorities</li>
+        <li>Team structure assessment</li>
+        <li>Collaboration effectiveness scoring</li>
+        <li>Strategy & goals for next year</li>
+    </ul>
+</div>
+
+<h2 style="margin-top: 40px;">CONCLUSION</h2>
+
+<p>This guide provides a framework for effective cross-team coordination. <strong>Key success factors:</strong></p>
+
+<ol>
+    <li><strong>Clear Communication</strong> - Regular sync meetings, shared dashboards, documented procedures</li>
+    <li><strong>Defined Ownership</strong> - Each team knows what they own, teams know their dependencies</li>
+    <li><strong>Thorough Testing</strong> - Lab + staging + production test procedures before changes</li>
+    <li><strong>Change Discipline</strong> - CAB process, approval workflow, careful rollout procedures</li>
+    <li><strong>Incident Response</strong> - War room activation, clear escalation, rapid communication</li>
+    <li><strong>Documentation</strong> - Version control, runbooks, configuration documentation</li>
+    <li><strong>Continuous Improvement</strong> - Quarterly reviews, lessons learned, process refinement</li>
+</ol>
+
+<div class="success">
+    <strong>✓ Most Important Rule:</strong> <em>Teams succeed together when they communicate early and often. Prevent problems through coordination rather than reacting to crises.</em>
+</div>
+
+<h2 style="margin-top: 40px;">RELATED DOCUMENTATION</h2>
+
+<p>The following guides complement this cross-team coordination framework:</p>
+
+<ul style="margin: 15px 0 15px 30px;">
+    <li><strong><a href="../project-flowchart-workspace/project-flowchart/docs/guide/project-performance-targets.md">Project Performance Targets</a></strong> — Performance metrics and SLA targets that teams coordinate around</li>
+    <li><strong><a href="../TIER_CONFIGURATION_GUIDE.md">Infrastructure Tier Configuration Guide</a></strong> — Specific configurations LB/firewall and app/server teams implement</li>
+    <li><strong><a href="../project-flowchart-workspace/project-flowchart/docs/guide/testing-milestones-framework.md">Load Testing Scenarios</a></strong> — Testing procedures teams execute together</li>
+    <li><strong><a href="../project-flowchart-workspace/project-flowchart/docs/guide/project-performance-targets.md#disaster-recovery-testing">Disaster Recovery Testing</a></strong> — DR exercises requiring multi-team coordination</li>
+    <li><strong><a href="https://claude.ai/artifact/U8wykAVFUkghWhq89rJVbG">Procurement & Deployment Delays</a></strong> — How to communicate delays across teams</li>
+    <li><strong><a href="../Wireless-WAP-Deployment-Guide.md">Wireless Infrastructure Planning</a></strong> — WiFi/network planning requiring LB and app team input</li>
+</ul>
+
+<div class="footer">
+    <p><strong>Document Version:</strong> 1.0</p>
+    <p><strong>Last Updated:</strong> 2026-12-18</p>
+    <p><strong>Next Review:</strong> 2027-06-18</p>
+    <p><strong>Maintained By:</strong> Infrastructure Operations Team</p>
+    <p><em>For questions or updates to this guide, contact your Infrastructure Manager</em></p>
+</div>
+
+</div>
+</body>
+</html>

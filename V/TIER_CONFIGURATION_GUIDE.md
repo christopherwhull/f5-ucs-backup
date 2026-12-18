@@ -18,6 +18,17 @@ Each section includes configuration parameters, formulas, code snippets, and tie
 
 ---
 
+## Related Documentation
+
+This configuration guide implements the performance targets and architectural patterns defined in:
+
+- **[Project Performance Targets](./project-flowchart-workspace/project-flowchart/docs/guide/project-performance-targets.md)** — Performance targets and SLA definitions that drive these configurations
+- **[Cross-Team Coordination Guide](./docs/CROSS-TEAM-COORDINATION-GUIDE.md)** — How LB/firewall and app/server teams coordinate around these configurations
+- **[Load Testing Procedures](./project-flowchart-workspace/project-flowchart/docs/guide/testing-milestones-framework.md)** — Testing these configurations under load
+- **[Disaster Recovery Testing](./project-flowchart-workspace/project-flowchart/docs/guide/project-performance-targets.md#disaster-recovery-testing)** — Validating failover configurations
+
+---
+
 ## 1. F5 Load Balancer Configuration Examples
 
 ### 1.1 Health Check Configuration
