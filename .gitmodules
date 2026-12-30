@@ -1,0 +1,3 @@
+[submodule "V/project-flowchart-workspace/project-flowchart"]
+	path = V/project-flowchart-workspace/project-flowchart
+	url = https://github.com/christopherwhull/project-flowchart.git
